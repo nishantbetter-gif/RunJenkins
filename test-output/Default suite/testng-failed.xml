@@ -3,13 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="test.AccountOverview">
+      <class name="test.TransferFund">
         <methods>
           <include name="CloseBrowser"/>
           <include name="OpenBrowser"/>
-          <include name="AccountOverViewTest"/>
+          <include name="TransferFundTest"/>
         </methods>
-      </class> <!-- test.AccountOverview -->
+      </class> <!-- test.TransferFund -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

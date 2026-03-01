@@ -3,6 +3,7 @@ package test;
 
 
 
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -14,10 +15,13 @@ public class Login extends BaseClass {
 
 @Test
 public void LoginTest() throws InterruptedException {
+	
+	try {
+	logger.info("Starting TestCase");
 		
 		LoginPage lp=new LoginPage(driver);
-		lp.SendUserName("nishant2296");
-		lp.SendPassword("Nishant@2207");
+		lp.SendUserName(proper.getProperty("username"));
+		lp.SendPassword(proper.getProperty("password"));
 		lp.LoginClick();
 	
 		HomePage hp=new HomePage(driver);
@@ -25,7 +29,16 @@ public void LoginTest() throws InterruptedException {
 		
 		Thread.sleep(4000);
 		
-	}
+		logger.info("Ending TestCase");
+		
+
+}
+catch(Exception e) {
+	logger.info("Failed");
+	logger.trace("Info");
+	Assert.fail();
+}
 	
+}
 	
 }

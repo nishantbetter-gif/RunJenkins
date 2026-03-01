@@ -2,6 +2,7 @@ package test;
 
 
 
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import POM.AccountOverViewPage;
@@ -12,9 +13,12 @@ public class AccountOverview  extends BaseClass{
 	
 	@Test
 	public void AccountOverViewTest() {
+		
+		try {
+		logger.info("Starting TestCase");
 		LoginPage lp=new LoginPage(driver);
-		lp.SendUserName("nishant2296");
-		lp.SendPassword("Nishant@2207");
+		lp.SendUserName(proper.getProperty("username"));
+		lp.SendPassword(proper.getProperty("password"));
 		lp.LoginClick();
 		
 		HomePage hp=new HomePage(driver);
@@ -24,8 +28,15 @@ public class AccountOverview  extends BaseClass{
 		acc.GetHeading();
 		System.out.println("\n");
 		acc.GettingTableData();
-		
+		logger.info("Ending TestCase");
 		
 	}
+		
+		catch(Exception e) {
+			logger.info("Failed");
+			logger.trace("Logs");
+			Assert.fail();
+			}
+		}
 
 }

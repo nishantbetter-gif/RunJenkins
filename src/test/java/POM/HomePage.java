@@ -36,6 +36,21 @@ public class HomePage {
 		OpenAccount.click();
 	}
 	
+	@FindBy(xpath="//a[text()='Transfer Funds']")
+	WebElement TransferFundOption;
+	
+	public void TransferFundClick() {
+		TransferFundOption.click();
+	}
+	
+	@FindBy(xpath="//a[text()='Bill Pay']")
+	WebElement BillPay;
+	
+	public void BillPayClick() {
+		BillPay.click();
+		
+	}
+	
 	
 	
 

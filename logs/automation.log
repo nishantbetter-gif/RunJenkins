@@ -1,0 +1,4 @@
+13:27:07.398 [main] INFO  test.TransferFund - Starting TestCase
+13:27:13.114 [main] INFO  test.TransferFund - Ending TestCase
+13:39:34.867 [main] INFO  test.Login - Starting TestCase
+13:39:42.276 [main] INFO  test.Login - Ending TestCase

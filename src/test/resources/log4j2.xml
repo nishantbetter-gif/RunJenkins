@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Bind to grammar/schema... -->
+<Configuration status="INFO"> <!-- decide levels of log -->
+
+<!-- all/trace/debug/info/warn/error/fatal/off -->
+
+    <Properties>
+        <Property name="basePath">./logs</Property>  
+         <!-- create folder under logs name folder -->
+    </Properties>
+
+    <Appenders>
+
+        <Console name="Console" target="SYSTEM_OUT">
+        
+         <!--Log console (terminal) mein print honge SYSTEM_OUT = System.out.println -->
+            <PatternLayout
+                pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n" />
+                <!---22:15:30.123 [main] INFO  LoginTest - Login successful-->>
+        </Console>
+
+        <RollingFile name="File"
+                     fileName="${basePath}/automation.log"
+                     filePattern="${basePath}/automation-%d{yyyy-MM-dd}.log">
+                     <!---logs/automation.log automation-2026-01-16.log-->>
+            <PatternLayout
+                pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n" />
+            <SizeBasedTriggeringPolicy size="5000" />
+        </RollingFile>
+
+    </Appenders>
+
+    <Loggers>
+        <Root level="Trace">
+            <AppenderRef ref="File"/>
+            <AppenderRef ref="Console"/>
+        </Root>
+    </Loggers>
+
+</Configuration>
